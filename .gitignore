@@ -1,0 +1,34 @@
+# Datos crudos (demasiado grandes para Git)
+data/raw/
+data/processed/
+data/splits/
+
+# Modelos entrenados pesados
+dashboard/assets/model/
+
+# Entornos y secretos
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+experiments/mlflow/
+*.h5
+*.pkl
+
+# Artefactos de sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Cobertura de tests
+.coverage
+htmlcov/
+.pytest_cache/

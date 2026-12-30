@@ -1,0 +1,69 @@
+# ============================================================
+# CONFIGURACIÓN GLOBAL — NIDS-CNN-LSTM-IoT-Peru
+# ============================================================
+
+seed: 42
+
+# Rutas de datos
+paths:
+  data_raw_cic:    "data/raw/cic_iot_diad_2024/"
+  data_raw_unsw:   "data/raw/unsw_nb15/"
+  data_processed:  "data/processed/"
+  splits:          "data/splits/"
+  model_output:    "dashboard/assets/model/"
+  logs:            "experiments/logs/"
+
+# Preprocesamiento
+preprocessing:
+  test_size:       0.15
+  val_size:        0.15
+  stratify:        true
+  scaler:          "StandardScaler"       # StandardScaler | MinMaxScaler
+  encode_labels:   true
+
+# Selección de features
+feature_selection:
+  method:          "ExtraTreesClassifier"
+  n_estimators:    200
+  n_features:      30                     # Top-K features a retener
+  random_state:    42
+
+# SMOTE
+smote:
+  k_neighbors:     5
+  random_state:    42
+  sampling_strategy: "auto"
+
+# Arquitectura CNN-LSTM
+model:
+  conv_filters_1:  64
+  conv_filters_2:  128
+  kernel_size:     3
+  pool_size:       2
+  lstm_units_1:    128
+  lstm_units_2:    64
+  dropout_rate:    0.3
+  dense_units:     64
+  activation_hidden: "relu"
+  activation_output_binary:     "sigmoid"
+  activation_output_multiclass: "softmax"
+  l2_reg:          0.001
+
+# Entrenamiento
+training:
+  epochs:          100
+  batch_size:      32
+  learning_rate:   0.001
+  optimizer:       "Adam"
+  loss_binary:     "binary_crossentropy"
+  loss_multiclass: "sparse_categorical_crossentropy"
+  patience_early_stop: 10
+  patience_reduce_lr:  5
+  factor_reduce_lr:    0.1
+  min_lr:          0.00001
+
+# Evaluación
+evaluation:
+  threshold:       0.5                    # Umbral de decisión binaria
+  metrics:         ["accuracy", "f1", "recall", "precision", "fpr", "auc"]
+  cv_folds:        5
